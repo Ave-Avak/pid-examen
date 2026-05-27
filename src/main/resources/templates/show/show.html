@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+ xmlns:layout="http://www.ultraq.net.mx/thymeleaf/layout"
+ xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+ layout:decorate="~{layouts/main}">
+<head>
+<title>Fiche d'un spectacle</title>
+</head>
+<body>
+	<div class="container">
+        <div id="notification" th:replace="~{main :: notification}"></div>
+	    <div layout:fragment="content">
+	        <h2 th:text="${show.title}">Cyrano de Bergerac</h2>
+	        <p>Prix : <span th:text="${show.price}">25.00</span> €</p>
+	        <h3>Représentations</h3>
+	        <table th:unless="${#lists.isEmpty(show.representations)}">
+	            <thead>
+	                <tr>
+	                    <th>Date</th>
+	                    <th>Heure</th>
+	                    <th>Lieu</th>
+	                    <th>Salle</th>
+	                </tr>
+	            </thead>
+	            <tbody>
+	                <tr th:each="r : ${show.representations}">
+	                    <td th:text="${#temporals.format(r.schedule, 'dd/MM/yyyy')}">15/06/2026</td>
+	                    <td th:text="${#temporals.format(r.schedule, 'HH:mm')}">20:00</td>
+	                    <td th:text="${r.room.location.designation}">Théâtre National</td>
+	                    <td th:text="${r.room.name}">Grande salle</td>
+	                </tr>
+	            </tbody>
+	        </table>
+	        <p th:if="${#lists.isEmpty(show.representations)}">Aucune représentation programmée.</p>
+
+	        <div class="actions" sec:authorize="hasRole('ADMIN')">
+	            <a th:href="@{/representations/create}">Ajouter une représentation</a>
+	        </div>
+
+	        <nav><a th:href="@{/shows}">Retour à la liste</a></nav>
+	     </div>
+	</div>
+</body>
+</html>

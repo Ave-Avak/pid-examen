@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+ xmlns:layout="http://www.ultraq.net.mx/thymeleaf/layout"
+ layout:decorate="~{layouts/main}">
+<head>
+<title>Fiche d'un lieu de spectacle</title>
+</head>
+<body>
+	<div class="container">
+        <div id="notification" th:replace="~{main :: notification}"></div>
+	    <div layout:fragment="content">
+	        <h2 th:text="${location.designation}">Théâtre</h2>
+
+	        <p>
+	            <span th:text="${location.address}">Adresse</span>,
+	            <span th:text="${location.locality}">Bruxelles</span>
+	        </p>
+	        <h3>Salles</h3>
+	        <table th:unless="${#lists.isEmpty(location.rooms)}">
+	            <thead>
+	                <tr>
+	                    <th>Nom</th>
+	                    <th>Nombre de places</th>
+	                </tr>
+	            </thead>
+	            <tbody>
+	                <tr th:each="room : ${location.rooms}">
+	                    <td th:text="${room.name}">Grande salle</td>
+	                    <td th:text="${room.seats}">800</td>
+	                </tr>
+	            </tbody>
+	        </table>
+	        <p th:if="${#lists.isEmpty(location.rooms)}">Aucune salle dans ce lieu.</p>
+
+	        <nav><a th:href="@{/locations}">Retour à la liste</a></nav>
+	     </div>
+	</div>
+</body>
+</html>

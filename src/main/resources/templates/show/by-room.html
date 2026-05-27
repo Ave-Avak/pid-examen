@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:layout="http://www.ultraq.net.mx/thymeleaf/layout"
+ layout:decorate="~{layouts/main}">
+<head>
+<title>Spectacles d'une salle</title>
+</head>
+<body>
+	<div class="container">
+        <div id="notification" th:replace="~{main :: notification}"></div>
+	    <div layout:fragment="content">
+	        <h2>Spectacles donnés dans la salle <span th:text="${roomName}">Grande salle</span></h2>
+
+            <table th:unless="${#lists.isEmpty(shows)}">
+	            <thead>
+	                <tr>
+	                    <th>Titre</th>
+	                    <th>Prix</th>
+	                    <th>Actions</th>
+	                </tr>
+	            </thead>
+	            <tbody>
+	                <tr th:each="show : ${shows}">
+	                    <td th:text="${show.title}">Cyrano</td>
+	                    <td th:text="${show.price}">25.00</td>
+		                <td><a th:href="@{/shows/{id}(id=${show.id})}">Voir</a></td>
+                    </tr>
+	            </tbody>
+	        </table>
+	        <p th:if="${#lists.isEmpty(shows)}">Aucun spectacle dans cette salle.</p>
+
+	        <nav><a th:href="@{/shows}">Retour aux spectacles</a></nav>
+	    </div>
+	</div>
+</body>
+</html>
